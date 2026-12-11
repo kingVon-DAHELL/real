@@ -1,0 +1,39 @@
+[package]
+name = "bamboo_fist"
+version = "1.0.0"
+edition = "2021"
+description = "Bamboo Fist: Legend of the Misty Valley - an original open-world kung-fu adventure"
+license = "MIT"
+
+[dependencies]
+bevy = { version = "=0.16.1", default-features = false, features = [
+  "std", "async_executor", "multi_threaded",
+  "animation", "bevy_asset", "bevy_audio", "bevy_color", "bevy_core_pipeline",
+  "bevy_gilrs", "bevy_gizmos", "bevy_gltf", "bevy_pbr", "bevy_render", "bevy_scene",
+  "bevy_state", "bevy_text", "bevy_ui", "bevy_window", "bevy_winit", "bevy_log",
+  "bevy_image", "jpeg",
+  "png", "hdr", "ktx2", "zstd", "vorbis", "x11", "wayland",
+  "tonemapping_luts", "smaa_luts", "default_font", "experimental_pbr_pcss",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = { version = "0.8", features = ["small_rng"] }
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+codegen-units = 16
+lto = false
+strip = true
+debug = false
+incremental = true
+
+[profile.dist]
+inherits = "release"
+lto = "thin"
+codegen-units = 8
+incremental = false

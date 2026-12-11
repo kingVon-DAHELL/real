@@ -1,0 +1,260 @@
+{
+ "idle": {
+  "frames": 90,
+  "seconds": 3.0,
+  "loop": true,
+  "events": []
+ },
+ "walk": {
+  "frames": 32,
+  "seconds": 1.0667,
+  "loop": true,
+  "events": [
+   {
+    "f": 0,
+    "type": "step",
+    "t": 0.0
+   },
+   {
+    "f": 16,
+    "type": "step",
+    "t": 0.5333
+   }
+  ]
+ },
+ "run": {
+  "frames": 20,
+  "seconds": 0.6667,
+  "loop": true,
+  "events": [
+   {
+    "f": 0,
+    "type": "step",
+    "t": 0.0
+   },
+   {
+    "f": 10,
+    "type": "step",
+    "t": 0.3333
+   }
+  ]
+ },
+ "jump_start": {
+  "frames": 8,
+  "seconds": 0.2667,
+  "loop": false,
+  "events": []
+ },
+ "jump_air": {
+  "frames": 16,
+  "seconds": 0.5333,
+  "loop": true,
+  "events": []
+ },
+ "fall": {
+  "frames": 16,
+  "seconds": 0.5333,
+  "loop": true,
+  "events": []
+ },
+ "land": {
+  "frames": 12,
+  "seconds": 0.4,
+  "loop": false,
+  "events": [
+   {
+    "f": 1,
+    "type": "land",
+    "t": 0.0333
+   }
+  ]
+ },
+ "guard": {
+  "frames": 30,
+  "seconds": 1.0,
+  "loop": true,
+  "events": []
+ },
+ "dodge": {
+  "frames": 20,
+  "seconds": 0.6667,
+  "loop": false,
+  "events": [
+   {
+    "f": 12,
+    "type": "land",
+    "t": 0.4
+   }
+  ]
+ },
+ "block": {
+  "frames": 20,
+  "seconds": 0.6667,
+  "loop": true,
+  "events": []
+ },
+ "block_hit": {
+  "frames": 10,
+  "seconds": 0.3333,
+  "loop": false,
+  "events": []
+ },
+ "hit": {
+  "frames": 14,
+  "seconds": 0.4667,
+  "loop": false,
+  "events": []
+ },
+ "hit2": {
+  "frames": 14,
+  "seconds": 0.4667,
+  "loop": false,
+  "events": []
+ },
+ "knockdown": {
+  "frames": 60,
+  "seconds": 2.0,
+  "loop": false,
+  "events": [
+   {
+    "f": 15,
+    "type": "land",
+    "t": 0.5
+   },
+   {
+    "f": 23,
+    "type": "land",
+    "t": 0.7667
+   }
+  ]
+ },
+ "death": {
+  "frames": 40,
+  "seconds": 1.3333,
+  "loop": false,
+  "events": [
+   {
+    "f": 17,
+    "type": "land",
+    "t": 0.5667
+   }
+  ]
+ },
+ "talk": {
+  "frames": 60,
+  "seconds": 2.0,
+  "loop": true,
+  "events": []
+ },
+ "wave": {
+  "frames": 40,
+  "seconds": 1.3333,
+  "loop": false,
+  "events": []
+ },
+ "celebrate": {
+  "frames": 48,
+  "seconds": 1.6,
+  "loop": false,
+  "events": [
+   {
+    "f": 18,
+    "type": "land",
+    "t": 0.6
+   },
+   {
+    "f": 30,
+    "type": "land",
+    "t": 1.0
+   }
+  ]
+ },
+ "interact": {
+  "frames": 24,
+  "seconds": 0.8,
+  "loop": false,
+  "events": [
+   {
+    "f": 12,
+    "type": "interact",
+    "t": 0.4
+   }
+  ]
+ },
+ "attack1": {
+  "frames": 32,
+  "seconds": 1.0667,
+  "loop": false,
+  "events": [
+   {
+    "f": 17,
+    "type": "hit",
+    "bone": "hand.R",
+    "t": 0.5667
+   },
+   {
+    "f": 15,
+    "type": "whoosh",
+    "t": 0.5
+   },
+   {
+    "f": 2,
+    "type": "telegraph",
+    "t": 0.0667
+   }
+  ]
+ },
+ "attack2": {
+  "frames": 30,
+  "seconds": 1.0,
+  "loop": false,
+  "events": [
+   {
+    "f": 15,
+    "type": "hit",
+    "bone": "hand.R",
+    "t": 0.5
+   },
+   {
+    "f": 13,
+    "type": "whoosh",
+    "t": 0.4333
+   },
+   {
+    "f": 2,
+    "type": "telegraph",
+    "t": 0.0667
+   }
+  ]
+ },
+ "throw": {
+  "frames": 26,
+  "seconds": 0.8667,
+  "loop": false,
+  "events": [
+   {
+    "f": 13,
+    "type": "throw",
+    "bone": "hand.R",
+    "t": 0.4333
+   },
+   {
+    "f": 2,
+    "type": "telegraph",
+    "t": 0.0667
+   }
+  ]
+ },
+ "taunt": {
+  "frames": 40,
+  "seconds": 1.3333,
+  "loop": false,
+  "events": [
+   {
+    "f": 10,
+    "type": "howl",
+    "t": 0.3333
+   }
+  ]
+ }
+}

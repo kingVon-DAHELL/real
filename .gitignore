@@ -1,0 +1,5 @@
+game/target/
+*.blend1
+__pycache__/
+dist/build/
+/tmp/
