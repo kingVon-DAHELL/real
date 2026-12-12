@@ -7,7 +7,16 @@ that the game runs and where it is heavy. They are **not** representative of a r
 
 ## 1. Unit tests (`cargo test --release`)
 
-__UNIT__
+**6 passed, 0 failed** (final source):
+
+| Test | What it checks |
+|---|---|
+| `combat::tests::block_and_parry_rules` | an unblocked hit deals full damage, a block reduces it, a parry negates it, blocking with your back to the attacker does nothing, and unblockable attacks (boar stomp) ignore guard |
+| `combat::tests::sweep_hits_only_enemies_in_front` | a combo strike hits only the enemy in front (not the one behind, not an ally); the spin kick hits enemies on both sides but still no ally |
+| `physics::tests::box_pushes_out_and_supports` | a character capsule inside a rotated box collider is pushed out of it, and standing on top reports the box top as ground |
+| `physics::tests::arch_profile_peaks_in_middle` | the arched-bridge walk surface is at full height in the middle and drops to its base at the ends |
+| `physics::tests::collider_json_parses` | the collider JSON format (box, cylinder, arch, deck) parses. The game itself loads the exported `assets/models/env/colliders.json` in every run (2711 shapes) |
+| `story::tests::all_referenced_dialogues_and_cutscenes_exist` | every dialogue, cutscene and enemy-group id referenced by any mission objective or NPC exists |
 
 ## 2. Scripted play-through (`bamboo_fist --autotest`, Linux release build)
 
@@ -17,7 +26,7 @@ with special moves, ten locations across the open world, the world map and the p
 and per-segment frame times, and writes `logs/autotest/autotest_report.json`. Every number below is copied
 from that file.
 
-**Result: PASS**. 23 steps completed, 0 failures, 287 s wall time, window 1280x720, adapter `llvmpipe (LLVM 20.1.2, 256 bits) (Cpu, Vulkan)`.
+**Result: PASS**. 23 steps completed, 0 failures, 275 s wall time, window 1280x720, adapter `llvmpipe (LLVM 20.1.2, 256 bits) (Cpu, Vulkan)`.
 
 Steps completed, in order:
 
@@ -47,33 +56,33 @@ Steps completed, in order:
 
 | Counter | Value |
 |---|---:|
-| hits_dealt | 20 |
+| hits_dealt | 19 |
 | hits_taken | 2 |
 | enemies_killed | 5 |
-| dummies_struck | 21 |
+| dummies_struck | 20 |
 | quest_mission | 0 |
 | quest_objective | 3 |
-| entity_count | 14178 |
+| entity_count | 14168 |
 
 Frame times per segment (High preset, 1280x720, llvmpipe CPU rendering):
 
 | Segment | Frames | Avg FPS | Min FPS | Avg ms | p95 ms |
 |---|---:|---:|---:|---:|---:|
-| main_menu | 17 | 2.38 | 2.26 | 421 | 442 |
-| intro_cutscene | 25 | 1.91 | 1.37 | 522 | 697 |
-| monastery_gameplay | 106 | 2.08 | 1.73 | 482 | 534 |
-| combat_2_wolves | 91 | 1.84 | 1.53 | 545 | 621 |
-| specials | 139 | 2.02 | 1.67 | 494 | 557 |
-| village_day | 9 | 1.52 | 1.43 | 658 | 701 |
-| village_square | 9 | 1.54 | 1.45 | 650 | 691 |
-| cloudstep_stairs | 9 | 2.12 | 2.07 | 473 | 483 |
-| monastery_yard | 9 | 2.14 | 1.97 | 468 | 508 |
-| bamboo_forest | 9 | 1.97 | 1.90 | 507 | 526 |
-| stone_bridge | 9 | 1.86 | 1.74 | 537 | 575 |
-| mirror_lake_sunset | 9 | 1.73 | 1.66 | 579 | 603 |
-| stone_forest | 9 | 1.84 | 1.77 | 542 | 564 |
-| ridge_camp_night | 9 | 2.51 | 2.40 | 399 | 416 |
-| tuskgate_fortress | 9 | 2.34 | 2.26 | 428 | 443 |
+| main_menu | 18 | 2.70 | 2.53 | 371 | 395 |
+| intro_cutscene | 28 | 2.20 | 1.61 | 454 | 611 |
+| monastery_gameplay | 106 | 2.17 | 1.93 | 461 | 496 |
+| combat_2_wolves | 89 | 1.89 | 1.63 | 530 | 586 |
+| specials | 137 | 2.12 | 1.76 | 472 | 534 |
+| village_day | 9 | 1.54 | 1.46 | 650 | 684 |
+| village_square | 9 | 1.59 | 1.51 | 628 | 661 |
+| cloudstep_stairs | 9 | 2.27 | 2.19 | 441 | 457 |
+| monastery_yard | 9 | 2.19 | 2.07 | 458 | 482 |
+| bamboo_forest | 9 | 2.03 | 1.97 | 493 | 509 |
+| stone_bridge | 9 | 1.91 | 1.82 | 523 | 550 |
+| mirror_lake_sunset | 9 | 1.82 | 1.71 | 550 | 583 |
+| stone_forest | 9 | 1.83 | 1.76 | 547 | 568 |
+| ridge_camp_night | 9 | 2.49 | 2.32 | 402 | 430 |
+| tuskgate_fortress | 9 | 2.35 | 2.18 | 426 | 459 |
 
 23 screenshots were saved (`logs/autotest/*.png`).
 
@@ -92,9 +101,9 @@ to count frames. The run above is the final, unmodified release build.
 
 | Check | Result |
 |---|---|
-| Cross-compile `cargo build --profile dist --target x86_64-pc-windows-gnu` | __WINBUILD__ |
-| DLL imports (`x86_64-w64-mingw32-objdump -p`) | only Windows system DLLs: __DLLS__. No MinGW runtime DLLs (`libgcc_s`, `libstdc++`, `libwinpthread`) |
-| Run under **Wine 9.0** (64-bit prefix, Xvfb, Vulkan through winevulkan to llvmpipe), `BambooFist.exe --shots` | __WINE__ |
+| Cross-compile `cargo build --profile dist --target x86_64-pc-windows-gnu` | OK: `bamboo_fist.exe`, 62.2 MB, PE32+ x86-64, GUI subsystem (no console window); the final build took 3 min 32 s |
+| DLL imports (`x86_64-w64-mingw32-objdump -p`) | only Windows system DLLs: api-ms-win-core-synch, api-ms-win-core-winrt, bcryptprimitives, combase, d3dcompiler_47, dwmapi, gdi32, imm32, kernel32, msvcrt, ntdll, ole32, oleaut32, opengl32, shell32, uiautomationcore, user32, uxtheme. No MinGW runtime DLLs (`libgcc_s`, `libstdc++`, `libwinpthread`) |
+| Run under **Wine 9.0** (64-bit prefix, Xvfb, Vulkan through winevulkan to llvmpipe), `BambooFist.exe --shots` | **Ran.** Two runs of the final exe. (1) Default backend: wgpu picks DX12, which fails under Wine (see 3 below); the exe wrote `logs/crash.log` naming `RequestDeviceError` and **exited by itself after 2 s with code 101**, as Play.bat expects. (2) `WGPU_BACKEND=vulkan`: adapter `llvmpipe (Cpu, Vulkan)`, assets loaded in 0.83 s, world built (2711 collision shapes) at 3.10 s, all 4 scripted camera screenshots saved, **exit code 0 after 59 s, no crash log, no ERROR lines in game.log**. A screenshot from this run is `docs/screenshots/windows_exe_under_wine.jpg` |
 
 Problems that running under Wine found and that are now fixed:
 
@@ -111,7 +120,29 @@ Problems that running under Wine found and that are now fixed:
 
 ## 4. Package checks (`tools/package_release.py`)
 
-__PACKAGE__
+`tools/package_release.py` built `release/BambooFist-Windows-x64.zip` (41.3 MB; 137 files, 95.8 MB extracted),
+extracted it into a fresh temporary folder, and checked it there:
+
+- every file Play.bat requires is present
+- Play.bat uses CRLF line endings throughout
+- BambooFist.exe has a valid PE32+ header
+- all 129 asset files match `LICENSES/asset_manifest.json` byte for byte (SHA-256), with no unlisted asset
+
+Result: **OK**. It also wrote `release/BambooFist-project-source.zip` (`git archive` of the final commit: sources,
+Blender pipeline and .blend sources, assets, docs, skills).
+
+**End-to-end launcher test of the shipped ZIP.** The ZIP was extracted into a new empty folder and started
+the way a player would, through `Play.bat`: `wine cmd /c Play.bat --shots ...` with no `WGPU_BACKEND` set.
+Observed sequence:
+
+1. Play.bat passed its file and write checks and printed "Starting Bamboo Fist...".
+2. The game tried DX12, which fails under Wine. It wrote crash.log and exited.
+3. Play.bat found the device error in crash.log and printed "[WARN] The graphics device could not be started
+   with the default backend. Retrying with Vulkan...".
+4. The second start used Vulkan (llvmpipe): assets loaded in 0.78 s and the world was built in 3.13 s.
+5. All 4 screenshots were saved and Play.bat finished with **exit code 0 after 61 s**.
+
+On real Windows, DX12 is expected to work on the first try. This run shows that the fallback path works.
 
 ## 5. Assets, audio and licences
 
