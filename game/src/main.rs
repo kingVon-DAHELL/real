@@ -339,7 +339,13 @@ fn main() {
                 .run_if(in_game.clone()),
         )
         .add_systems(Update, physics::integrate_bodies.in_set(GameSet::Physics).run_if(in_game.clone()))
-        .add_systems(Update, (camera::update_camera, graphics::dof_focus).chain().in_set(GameSet::Camera).run_if(resource_exists::<world::WorldReady>))
+        .add_systems(
+            Update,
+            (camera::update_camera, graphics::dof_focus, camera::foliage_occlusion)
+                .chain()
+                .in_set(GameSet::Camera)
+                .run_if(resource_exists::<world::WorldReady>),
+        )
         .add_systems(
             Update,
             (
@@ -532,7 +538,7 @@ fn loading_tick(
 fn enter_main_menu(mut nav: ResMut<ui::MenuNav>, mut rig: ResMut<camera::CameraRig>, mut tod: ResMut<sky::TimeOfDay>, opts: Res<LaunchOptions>, mut commands: Commands) {
     nav.replace(ui::Screen::Main);
     rig.initialized = false;
-    tod.t = 0.3;
+    tod.t = 0.37;
     if opts.new_game && !opts.autotest {
         // --new-game: jump straight in (used by Play.bat -NewGame and for quick testing)
         commands.insert_resource(ui::StartRequest { save: None });
@@ -540,20 +546,24 @@ fn enter_main_menu(mut nav: ResMut<ui::MenuNav>, mut rig: ResMut<camera::CameraR
     }
 }
 
-/// Slow orbit over the village and the cloud-wrapped monastery behind the title menu.
+/// Slow drifting orbit around Willowbrook with the monastery peak behind, kept well above the terrain.
 fn menu_flyover(
     real: Res<Time<Real>>,
+    terrain: Option<Res<terrain::Terrain>>,
     mut rig: ResMut<camera::CameraRig>,
     start: Option<Res<ui::StartRequest>>,
     mut next: ResMut<NextState<AppState>>,
     opts: Res<LaunchOptions>,
     mut done: Local<bool>,
 ) {
-    let t = real.elapsed_secs() * 0.035;
-    let c = Vec3::new(20.0, 30.0, -60.0);
-    let eye = c + Vec3::new(t.cos() * 190.0, 70.0 + (t * 1.7).sin() * 10.0, t.sin() * 190.0);
-    let look = Vec3::new(28.0, 45.0, -180.0);
-    rig.cinematic = Some((eye, look, 55.0));
+    let t = 0.9 + real.elapsed_secs() * 0.02;
+    let village = Vec2::new(20.0, 60.0);
+    let a = 0.35 * t.sin() + 1.35; // swing back and forth on the south side, facing north to the monastery
+    let ex = village + Vec2::new(a.cos(), a.sin()) * 165.0;
+    let ground = terrain.as_ref().map(|tr| tr.height(ex.x, ex.y)).unwrap_or(10.0);
+    let eye = Vec3::new(ex.x, ground.max(9.0) + 62.0 + 6.0 * (t * 1.3).sin(), ex.y);
+    let look = Vec3::new(24.0, 34.0, -120.0);
+    rig.cinematic = Some((eye, look, 50f32.to_radians()));
     if opts.new_game && !opts.autotest && start.is_some() && !*done {
         *done = true;
         next.set(AppState::InGame);
@@ -598,7 +608,7 @@ fn enter_game(
             (q, p, s.player_yaw, s.health_max.max(100.0))
         }
         None => {
-            tod.t = 0.3;
+            tod.t = 0.35;
             let p = Vec2::new(32.0, -318.0);
             let to_lin = story::NPC_LIN_POS - p;
             info!("starting a new game");

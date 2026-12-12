@@ -1,0 +1,908 @@
+{
+ "total_bytes": 33495042,
+ "files": [
+  {
+   "file": "assets/audio/ambient/birds.ogg",
+   "bytes": 372801,
+   "sha256": "4ca5aa22a8066f86330b2ddcb3404d74ee35dc88876a27644b655e2f5a287c5d",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/ambient/crickets.ogg",
+   "bytes": 445199,
+   "sha256": "995cc7135a02612a7e229a7dc718eed3722d6ecf70134744fc4f3dea69b409d5",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/ambient/fire.ogg",
+   "bytes": 297758,
+   "sha256": "67c8c7e1a63695a2ac405416afcfadcbedcbb4fe51b2f12f725e2a3b0f4b5982",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/ambient/river.ogg",
+   "bytes": 359556,
+   "sha256": "0ea0b296ffd53b7aab1c28d59048e3274a745312171f04c03ea03ba7c889e49a",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/ambient/village.ogg",
+   "bytes": 224277,
+   "sha256": "a3987c231916bfe713f43f1662178963f0c5ba2e6d6a72ebf23b8237f3b9b8b5",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/ambient/wind.ogg",
+   "bytes": 385755,
+   "sha256": "f8c12aefefbe5a9d9731f5ff68f648a801769ca22c62209e117139169945a465",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/music/boss.ogg",
+   "bytes": 1009260,
+   "sha256": "60d627b490c2e48a4a144ef1f05090e6394dbfd0873c7b900a8826c4f0488e23",
+   "origin": "Synthesised by tools/audio/gen_audio.py - original algorithmic compositions, no samples",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/music/combat.ogg",
+   "bytes": 861896,
+   "sha256": "bc4dfe7c248ef3aff11833434cb3624a1265a2d0df3c3a1c8233b416fbd0a8ff",
+   "origin": "Synthesised by tools/audio/gen_audio.py - original algorithmic compositions, no samples",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/music/explore.ogg",
+   "bytes": 1292671,
+   "sha256": "3d5d136d744c881d9eeedbdb1fbcfef34a8ffe09c290735b129325091692d96a",
+   "origin": "Synthesised by tools/audio/gen_audio.py - original algorithmic compositions, no samples",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/music/menu.ogg",
+   "bytes": 1072754,
+   "sha256": "23679b8269711f5059b7beaf05207e3593f5c72c8f8f0c4fef35456de213d064",
+   "origin": "Synthesised by tools/audio/gen_audio.py - original algorithmic compositions, no samples",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/music/monastery.ogg",
+   "bytes": 1042608,
+   "sha256": "f9538ddb51f73efe3c253570e42097bb7d7e67d443436a1ca9f1b671f4073b78",
+   "origin": "Synthesised by tools/audio/gen_audio.py - original algorithmic compositions, no samples",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/music/night.ogg",
+   "bytes": 952260,
+   "sha256": "d7a73ac6bebd57bdd15527d3e4c1ad47f1d7d4aa92822ac507ad9670915ad9f6",
+   "origin": "Synthesised by tools/audio/gen_audio.py - original algorithmic compositions, no samples",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/music/victory.ogg",
+   "bytes": 233910,
+   "sha256": "fecef83dad52d7c34e3d92c5dec458a1dd49b4bca66925053df9ff860240d44b",
+   "origin": "Synthesised by tools/audio/gen_audio.py - original algorithmic compositions, no samples",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/music/village.ogg",
+   "bytes": 1040194,
+   "sha256": "c659fb20d37f06bf94db8179db51b4b94c54118f40532d4cc31d55db77050129",
+   "origin": "Synthesised by tools/audio/gen_audio.py - original algorithmic compositions, no samples",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/bell.ogg",
+   "bytes": 18191,
+   "sha256": "f511b4f35b307f8fbee01aae7d6ab2b67d108c796052d1bb67804df8ffdd59f5",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/blast.ogg",
+   "bytes": 24517,
+   "sha256": "459a8220ae28609dbaf1f4e6aac04c561c9d45897b08a271b641cdc1759db30c",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/block.ogg",
+   "bytes": 9708,
+   "sha256": "a428f3e981105c641eb69f238a95628a1403e890f8c087e479c50021f3ca0444",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/chi_charge.ogg",
+   "bytes": 18903,
+   "sha256": "a08039e5ac0ce5f88888813fc8062eadf15da6c7f1484c6a24436e556783a1d3",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/discover.ogg",
+   "bytes": 27665,
+   "sha256": "1d401e3f35d647f8411f11fa296661b25f80d844a4544facf8cf4ff72e88e230",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/dodge.ogg",
+   "bytes": 9158,
+   "sha256": "5a732ebb96059b0d199f62562f6ee9c2e1c9ec57518357d9fb5ff5f39326a42c",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/drum.ogg",
+   "bytes": 10588,
+   "sha256": "8947bb766a59d4daddc6e43d100f04e23dd8c61de2837cc0dcd064ba88189796",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/enemy_hurt.ogg",
+   "bytes": 8403,
+   "sha256": "f983740a25c6c69bcc1d91ec51c904f9bb43a3841021d280c67504106803be77",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/gong.ogg",
+   "bytes": 18984,
+   "sha256": "938891abe6d7c3315f6c0fda25d6b5fc6bd574f7775820722231965e9fc2c4f4",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/hit_heavy.ogg",
+   "bytes": 10478,
+   "sha256": "81abfba07c91b8d9b003a8d738344866aedcfefc6eb2d8b76d67752f3264e3aa",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/hit_light.ogg",
+   "bytes": 8774,
+   "sha256": "b134d722d6d4883beee61be8e3e4b85913002ad92839b67d229a9e83faac973c",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/hit_wood.ogg",
+   "bytes": 8939,
+   "sha256": "c010dc5854e9ddc478d71340beb1431d28e356eceea6622fdd0ed8c114844d7b",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/howl.ogg",
+   "bytes": 24315,
+   "sha256": "a1be2ae3d03ff708d01dcc2b47220f59be7019254c6ed3398235aee47797c869",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/hurt.ogg",
+   "bytes": 7918,
+   "sha256": "a3049c440285931cad3478f1750cbd4fcc319b8525b9be3b494695532c03fff4",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/jump.ogg",
+   "bytes": 8324,
+   "sha256": "4f61866f62ccb7f58ec22336cb778aed5f9f671874b50b52d7899583af82aeb0",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/knife_hit.ogg",
+   "bytes": 8262,
+   "sha256": "4fcd41ab5f71607f9debd89e1a23b83da1b93c8deb0c0507276d34278945bf96",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/ko.ogg",
+   "bytes": 8947,
+   "sha256": "1072629820822f4f0a9fb505ad34fbeadc7fa806d62b4a82b7689845014fb2a1",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/land.ogg",
+   "bytes": 9911,
+   "sha256": "b9a26376d6d6443f6a5e024b8a080fdc15e75eb4486d9db714fa80ffac8f1e8f",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/levelup.ogg",
+   "bytes": 16927,
+   "sha256": "3c4139989821f281241e68ab1dcbad638f5aacb573be38b78a05c29eb3b52935",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/lotus.ogg",
+   "bytes": 18774,
+   "sha256": "f53aedf3ce33a2d7a50e6ff2253fa8eee542719926b2e82caa35b2a4c77c31e4",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/parry.ogg",
+   "bytes": 13751,
+   "sha256": "7a43c1d344b5a97c69578c88bbf4adacc7e0c670b3719340dbb8ec0bae422611",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/pickup.ogg",
+   "bytes": 13075,
+   "sha256": "6e2ed587c555b7bcb30e0157f4700c9c8c8230d7befc00a546e953aa5a18b992",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/quest_complete.ogg",
+   "bytes": 18205,
+   "sha256": "1ba433291c59b097334d9fdb731805136ce7ab18fb65e3b1a270d652318dd602",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/quest_start.ogg",
+   "bytes": 20652,
+   "sha256": "c5481cee9c7014c36211d558dc501d42e53336ed7c22fbe22c4a83293ee47f73",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/roar.ogg",
+   "bytes": 17263,
+   "sha256": "b70aaaeee5f70ab0b16be978edeb5a78642625cf084bc064a4beab60b34bc3e7",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/scroll.ogg",
+   "bytes": 13675,
+   "sha256": "411cb3c83e32b9abcd6ce6a2df824e2916fb9d18aa92130b91fc7c9f70e8e2b0",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/slam.ogg",
+   "bytes": 15165,
+   "sha256": "834a2a9507ab5ed785bbb7a07715c65a6bc28c575d28383a3f3f6ac1fcb55a0a",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/spin.ogg",
+   "bytes": 14604,
+   "sha256": "8c563a069e40703a2911dda62675ddab0d6e99863de5abf0b46384e4d78883d3",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/splash.ogg",
+   "bytes": 14477,
+   "sha256": "2279a2b27c720dcde7087d1f762897dfc4555290c5beedc4ee549babd1e399e4",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/step_dirt.ogg",
+   "bytes": 7376,
+   "sha256": "5571fa22aba5ecf4da8b85642d61671bd3d6e16836b9efdd7c9420bde7c09971",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/step_stone.ogg",
+   "bytes": 7590,
+   "sha256": "6c941e310b32136ec1b94acaf5ce5bbcc7697bd53c9f05ed2b16c9e075143d3f",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/stomp.ogg",
+   "bytes": 17232,
+   "sha256": "231b8fd8a9be9706ff16ecdee52a94b68d4afecc80c7fddcaa261fc58fe5794b",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/telegraph.ogg",
+   "bytes": 10420,
+   "sha256": "21e354f4607db68504f6402ff9b55e73d021319856b0c9b32d0cf5f773046e1b",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/throw.ogg",
+   "bytes": 8050,
+   "sha256": "ca9296f1b63f289fe5c072d57b287118e4e4264f5d7784d5fbb3503c71215df8",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/ui_back.ogg",
+   "bytes": 10661,
+   "sha256": "3a4f13b19687d96c5fc38f45440b287e45f086037a17a904a1c34ec0b0c12023",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/ui_move.ogg",
+   "bytes": 6727,
+   "sha256": "6845a37c732dae6f1a7a7e1108000a3bce8ca43b42c8d28501eca7fb69dc3d55",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/ui_select.ogg",
+   "bytes": 10523,
+   "sha256": "c2cea78eb6798bae86e321eafc8c8c4ac10487335b585b7e0f6141a5abffb4d1",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/voice_0.ogg",
+   "bytes": 6962,
+   "sha256": "77e8f4f5c42aae1c160fd6a1271e5c61751fc6cac086c0254f883566abef9b82",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/voice_1.ogg",
+   "bytes": 6728,
+   "sha256": "ad7a709d099af52ed83e8511faa61b5774479e930845edad8f000b4c8712f8be",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/voice_2.ogg",
+   "bytes": 6100,
+   "sha256": "f94c1c72d2c23601806f8c11f70b6480e73707283a3be31530d998102da78476",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/voice_3.ogg",
+   "bytes": 6925,
+   "sha256": "cf4fed0fa4a83c5bfb05f1f673d13e205cc807eec3d453724671fa0a83e823d4",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/voice_4.ogg",
+   "bytes": 6453,
+   "sha256": "8a886e03f14463141918304fe506c46d6ff48fc3f5510bf6968766ec53df4d45",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/whoosh_heavy.ogg",
+   "bytes": 9961,
+   "sha256": "789764b9972a12688ffd6cf2d955f9ac96e1a3342ae66fd305f397e4db53bec2",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/audio/sfx/whoosh_light.ogg",
+   "bytes": 8160,
+   "sha256": "40aecf3743637a20f1db9be0440b6ac0d6e7beac0b723e4019aee69f008cb40e",
+   "origin": "Synthesised by tools/audio/gen_audio.py - no samples or recordings",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/fonts/LICENSES.txt",
+   "bytes": 660,
+   "sha256": "fab94c3a21fed51a46562d4f0d65b50b375bf4141d07ad314bafc11cf4482b62",
+   "origin": "Licence texts for the bundled fonts",
+   "licence": "SIL Open Font License 1.1"
+  },
+  {
+   "file": "assets/fonts/OFL_AlegreyaSans.txt",
+   "bytes": 4405,
+   "sha256": "0677891e6a143f297350d260ad766ad33bfc18ed5fa4f213acf648d6b597ec1a",
+   "origin": "Licence texts for the bundled fonts",
+   "licence": "SIL Open Font License 1.1"
+  },
+  {
+   "file": "assets/fonts/OFL_KaushanScript.txt",
+   "bytes": 4492,
+   "sha256": "3336bf5d4e7eedba48ecb831f37bf676e901c39f2e6a422cceadd9d2ffa55be8",
+   "origin": "Licence texts for the bundled fonts",
+   "licence": "SIL Open Font License 1.1"
+  },
+  {
+   "file": "assets/fonts/body.ttf",
+   "bytes": 165188,
+   "sha256": "9062eb42daabd93e6071ba60f76162b9c52402cef71b305e352956241ade1dd9",
+   "origin": "Alegreya Sans Medium (Juan Pablo del Peral, Huerta Tipografica) via Google Fonts, unmodified",
+   "licence": "SIL Open Font License 1.1 (fonts/OFL_AlegreyaSans.txt)"
+  },
+  {
+   "file": "assets/fonts/title.ttf",
+   "bytes": 179848,
+   "sha256": "423a2aa7c70d3e00312dfe35d3f6ba44ab6bf062ad4480437fc65dcc5d596c6e",
+   "origin": "Kaushan Script Regular (Pablo Impallari, Igino Marini) via Google Fonts, unmodified",
+   "licence": "SIL Open Font License 1.1 (fonts/OFL_KaushanScript.txt)"
+  },
+  {
+   "file": "assets/models/characters/bao.clips.json",
+   "bytes": 5134,
+   "sha256": "aa2264f58205d6b309081a7030b407b74b88180dff2ad760a050df51ac879a97",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/bao.glb",
+   "bytes": 1499640,
+   "sha256": "5fb809cb8a0e96e00459868097434bf64b61cf7787117ee62d2f2c7a0560bc74",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/boar.clips.json",
+   "bytes": 3499,
+   "sha256": "05bb726f92d07fbf6beb36c33d020ce5a6a1dd1498bc01e6d902489748e8255a",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/boar.glb",
+   "bytes": 2013944,
+   "sha256": "6a8715513016499534e7b0fb3d6a5325155ccb0ec1a49c1fdc4cb4555db56f06",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/iron_tusk.clips.json",
+   "bytes": 3499,
+   "sha256": "05bb726f92d07fbf6beb36c33d020ce5a6a1dd1498bc01e6d902489748e8255a",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/iron_tusk.glb",
+   "bytes": 3709468,
+   "sha256": "f021e1ecf6bd6bd741d2025028864413bd8a17c17a00a8c0fd84fd7f556574b1",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/master_lin.clips.json",
+   "bytes": 2396,
+   "sha256": "4daa7d820abdf7465d5ccb14e20bad3c13267e9cde1c2d7be31cbb1be0d87671",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/master_lin.glb",
+   "bytes": 1203644,
+   "sha256": "ac6af0d79d3ea76839d81e32932dcf5f84055864fb48a56e99334cf6235834f7",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/villager_pig.clips.json",
+   "bytes": 2396,
+   "sha256": "7789f69d8a03663ac82543b30ba552872077964292abb95c8c4afd4c979705f7",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/villager_pig.glb",
+   "bytes": 887332,
+   "sha256": "602eb399dea54e47debc4772fb24742ab1873e1ce52d41781b6383379c59756f",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/villager_rabbit.clips.json",
+   "bytes": 2396,
+   "sha256": "7789f69d8a03663ac82543b30ba552872077964292abb95c8c4afd4c979705f7",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/villager_rabbit.glb",
+   "bytes": 917060,
+   "sha256": "2285b204fc820c9d12558aae2b85ba0ada71c91c4b362348e44413afbf97b6d8",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/villager_sheep.clips.json",
+   "bytes": 2396,
+   "sha256": "7789f69d8a03663ac82543b30ba552872077964292abb95c8c4afd4c979705f7",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/villager_sheep.glb",
+   "bytes": 884864,
+   "sha256": "3758250bde528373d790dc74c74e8f404079b2f5dc9cf27b92852986111b2cb1",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/wolf.clips.json",
+   "bytes": 3279,
+   "sha256": "cedc3532b567e81185c7a4fb0d6a10e35b70207dd21b1a31f70c8574965ab855",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/wolf.glb",
+   "bytes": 1324372,
+   "sha256": "d46cc3f85a44361bd78d46a0c744572fc84e1068846d011d0dac69c7f8696458",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/wolf_scout.clips.json",
+   "bytes": 3279,
+   "sha256": "cedc3532b567e81185c7a4fb0d6a10e35b70207dd21b1a31f70c8574965ab855",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/characters/wolf_scout.glb",
+   "bytes": 1255340,
+   "sha256": "4aebb8898089b481715cfc5776dc29f37756faebedaa8f4f20c9b1267d9e8341",
+   "origin": "Generated by blender/build_character.py (bpy 5.3 SDF modelling, auto-rig, keyframed clips) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/bamboo0.glb",
+   "bytes": 167656,
+   "sha256": "b4a73aa21ec8e7df147ca2fb60e650be5c714311d00f54d05c5aa55a1acf67e9",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/bamboo1.glb",
+   "bytes": 168964,
+   "sha256": "edba7eaa47846060e2795e89d9fbb7c18ddbb7abc6c1e4353760dc42cc95d590",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/barrel.glb",
+   "bytes": 54064,
+   "sha256": "37467a59d89393f11a926255c7c14ef8303a43c682ef6f99b954c57d3187d9d6",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/bell_tower.glb",
+   "bytes": 440448,
+   "sha256": "3aa01947f0e4b91a521a1bfcbe09253f8c1af935d762eac32a856cd04babc9dd",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/bridge_stone.glb",
+   "bytes": 219896,
+   "sha256": "49236e5c902e8ec6a169f4b687ac565295fb5a22c7e276ff0085e4e78d29112e",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/bridge_wood.glb",
+   "bytes": 65776,
+   "sha256": "ac4213de3906189c9d81b757747b41dd974a305ce3e8e60df3bdc29ec63cb8fb",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/campfire.glb",
+   "bytes": 97888,
+   "sha256": "c549fc7919cdff0c591b29b85c40062d47fadb09b5dfa9d21e26a72e1e9536d9",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/cart.glb",
+   "bytes": 56152,
+   "sha256": "7dce938ab2e61450587e08e8ef0b41b2e646f98cf3eea63783fef02117e68521",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/collectible.glb",
+   "bytes": 54228,
+   "sha256": "a06667170fbae1c41870baded324c13bc8c5ae6da7044ed349e61ceaba613a6c",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/colliders.json",
+   "bytes": 7459,
+   "sha256": "a17267a689b1ac04f3c2aaaf6447d332a5712f29ef7ab07c3528dd451c9cc65e",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/crate.glb",
+   "bytes": 3676,
+   "sha256": "49fbc0b02bba1295e64948e01798fe51899d3bed5b17183e8a85e9a648b27838",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/dummy.glb",
+   "bytes": 41312,
+   "sha256": "a9a92d5b490df4c99eb9519f53284b6df542aa8bc91face59e4346b5bbb73fa1",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/dumpling.glb",
+   "bytes": 54244,
+   "sha256": "32f0bb106265905d5b7f528e0f188e592df767296f0c56abc065905b6fe9f773",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/fence.glb",
+   "bytes": 4612,
+   "sha256": "fdcdcc05366b2c8521fdf54944c5f154d7b00d2113f917e0090a8f0d5296ca3d",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/gate.glb",
+   "bytes": 210020,
+   "sha256": "3199494c896ff209186ed1a273949deae1d539cf226364921946d30024c12e16",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/grass0.glb",
+   "bytes": 14932,
+   "sha256": "b5720173b390088b300ee305b983b694cb6d848204a422d699116d50cd793a87",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/grass1.glb",
+   "bytes": 3108,
+   "sha256": "54d51e42147a821eadc7a1fbee94f9b545940e89c74bd850e3ff2cb6bd95ffd0",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/grass2.glb",
+   "bytes": 14928,
+   "sha256": "e8d29a60d0b217ebb673b52097030f4a20314b58653abba04f1122cdd29fc52d",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/house_0.glb",
+   "bytes": 663664,
+   "sha256": "9576c3583ccb2d48d10bf9761a627a68572c97b2208080faa7c36787312e1e70",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/house_1.glb",
+   "bytes": 1197184,
+   "sha256": "3af30b55bea20ea7b5c140de311cdc3072c263c5257330fe2ff2da41f4bfaf03",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/house_2.glb",
+   "bytes": 508632,
+   "sha256": "44c69728a301befd3244d4bc3a6fc2405dd7a7ca7ccd94c7cf3f491f10eae0d9",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/karst0.glb",
+   "bytes": 134160,
+   "sha256": "caeecebc1841d4bb8537ae0674ee53fdce9b6fd341d6521da4c87e2087aa6fbf",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/karst1.glb",
+   "bytes": 134160,
+   "sha256": "a06133c431ec4ce552a7f50580498db05cf8f4de32559e0634d71824dbde23a1",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/karst2.glb",
+   "bytes": 134160,
+   "sha256": "dfd4bebeb5c064f76df5e950f2f4e58f63300eb0fc57e052cf494af2365e4e2b",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/pagoda.glb",
+   "bytes": 1752344,
+   "sha256": "61649e7343820ef14d71adcc2fc0e666242465ca7b9fc8ffd822d493e8a82644",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/palisade.glb",
+   "bytes": 15576,
+   "sha256": "8c65ae4303f14ac1297a05f2abf80535d5b41dc4e0d4cb57032482d404a8205f",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/pavilion.glb",
+   "bytes": 164236,
+   "sha256": "5f0b947b4c2786260df729aa42b1d86fa4953dc0300ed1089a90dbd75c88de10",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/pots.glb",
+   "bytes": 54192,
+   "sha256": "82227d0d092e3b6dd349730d236cef06890a5881f53bc2abbfea7db6ffe159dd",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/rack.glb",
+   "bytes": 9472,
+   "sha256": "62b6510cc2ad73b7d84b9fc2477f71dcb635f15404985af4f00fbff43f914c05",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/relic_bell.glb",
+   "bytes": 107968,
+   "sha256": "89e4d2b72d117010818e96db73285a9af233f1b6a4045532baccf2c431cd5f20",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/rock0.glb",
+   "bytes": 26868,
+   "sha256": "f248303322ca6775f3f8c464e28c89fb1ff8ae7a35a1842a587c21aa3c2b05ca",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/rock1.glb",
+   "bytes": 26868,
+   "sha256": "0483e2dabb356e855b6d78ed796c8ce51a60fee9293571b91f509e5d81760798",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/rock2.glb",
+   "bytes": 26864,
+   "sha256": "62ffbbadc405c98260dba957ed71d40d1906718e5a7b086ace7b3e49b7a53a66",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/scroll.glb",
+   "bytes": 3308,
+   "sha256": "307a3bf5d98a7ffcc28de98c2d9b588f489c340fef2128d8f7e909deadf3316c",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/shrine.glb",
+   "bytes": 95252,
+   "sha256": "1289f1251e70de40a2cc3faf9d690ae4827d4677f33c2fa0faec6d7fac9b5194",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/stall.glb",
+   "bytes": 55928,
+   "sha256": "011f315b7ed75a5fc7c3a6441a1412138bfc2b13b791f37970dd3f8e59d28650",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/stone_lantern.glb",
+   "bytes": 49604,
+   "sha256": "5a02d0e06cdc015e9d3c911251a6e731bfaaf396c251b03a1bcc9967978afbda",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/temple_hall.glb",
+   "bytes": 1625300,
+   "sha256": "c4b16e2580f81d7364f0b7652746f75f3299647aa2ae5786908763df6dc9929c",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/tent.glb",
+   "bytes": 41208,
+   "sha256": "ee816c04eabab1ff766b747790551c308cf6bd2e337e86c15a1e67f04d769e3d",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/tree_blossom0.glb",
+   "bytes": 104436,
+   "sha256": "b20ac7d9089f14665f860c1be8ba2a74245df3f8853310d23105b9736faa7fbe",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/tree_blossom1.glb",
+   "bytes": 104436,
+   "sha256": "596ce18bbac9d27dcd14ecbd63fd4914d10558125d396c4a9600f5a56430d15b",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/tree_pine0.glb",
+   "bytes": 104404,
+   "sha256": "bc6c1e6aeaa0ceaba833a5b520f36dca605556221d30f6a1e9559a75d94bbc2e",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/tree_pine1.glb",
+   "bytes": 104408,
+   "sha256": "48fab568eaa3d5f56f820abe7838cedcc2f037093dbf506ad6a31e1ad83180ae",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/tree_round0.glb",
+   "bytes": 104288,
+   "sha256": "7ba5dc0c569b399b325c14087dc291ce4ab326ecc6cdd0f9ce247411e914c957",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/tree_round1.glb",
+   "bytes": 104412,
+   "sha256": "4df97b15e2d602152a4f85cf8f233b914ca7f9dd2ddd1ff6f770ce4109b9d114",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/tree_willow0.glb",
+   "bytes": 104168,
+   "sha256": "40c802c8c0625d18d60e7751b89b8c97e2dbed175e5f253017bbd5fa20825cc6",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/watchtower.glb",
+   "bytes": 11100,
+   "sha256": "311463ce09b747aa7fa7aa0fbe646ee8a7d047f80b69d91bdad9de88dd734557",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  },
+  {
+   "file": "assets/models/env/well.glb",
+   "bytes": 29228,
+   "sha256": "5b34fd88b28257d54958c5cca0f3fea09e802bcda165acfea9cf1704dce135d0",
+   "origin": "Generated by blender/env_kit.py (bpy 5.3 procedural modelling) - original designs",
+   "licence": "Project-original (see README licence)"
+  }
+ ]
+}

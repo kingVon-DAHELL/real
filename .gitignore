@@ -3,3 +3,6 @@ game/target/
 __pycache__/
 dist/build/
 /tmp/
+game/logs/
+logs/
+dist/

@@ -1,0 +1,8 @@
+[
+ {"name":"tod_a_dawn_monastery", "eye":[30,4,-300], "look":[36,2,-330], "tod":0.35, "hero": true},
+ {"name":"tod_b_valley_morning", "eye":[24,60,200], "look":[24,30,-150], "tod":0.37},
+ {"name":"tod_c_noon_village", "eye":[50,30,140], "look":[20,2,60], "tod":0.5},
+ {"name":"tod_d_sunset_lake", "eye":[40,6,250], "look":[88,2,332], "tod":0.735},
+ {"name":"tod_e_night_village", "eye":[30,5,90], "look":[20,2,60], "tod":0.95},
+ {"name":"tod_f_forest_combat_cam", "eye":[186,3,124], "look":[188,1.5,118], "tod":0.45}
+]

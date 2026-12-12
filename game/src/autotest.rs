@@ -455,8 +455,15 @@ pub fn autotest_driver(
             if first {
                 next_play.set(PlayState::Map);
             }
-            if fr == 4 {
+            if fr == 6 {
                 at.shot(&mut commands, "world_map");
+            }
+            if fr == 12 {
+                if ps == Some(PlayState::Map) {
+                    at.done("world map opens");
+                } else {
+                    at.fail("world map did not open");
+                }
                 next_play.set(PlayState::Playing);
                 advance!();
             }

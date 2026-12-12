@@ -37,3 +37,9 @@ inherits = "release"
 lto = "thin"
 codegen-units = 8
 incremental = false
+
+# winit 0.30.13 with one fix: Windows video-mode enumeration skips incomplete
+# DEVMODE entries instead of asserting (crashed the game at startup under Wine).
+# See vendor/winit/BAMBOO_FIST_PATCH.md.
+[patch.crates-io]
+winit = { path = "vendor/winit" }

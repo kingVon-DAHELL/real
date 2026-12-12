@@ -135,6 +135,9 @@ pub fn place(
         if p.lod1 || cat == Cat::Grass || p.kind == PartKind::Glow {
             ec.insert(NotShadowCaster);
         }
+        if p.kind == PartKind::Foliage && cat != Cat::Grass && !p.lod1 {
+            ec.insert(crate::camera::Foliage);
+        }
         out.push(ec.id());
     }
     if collide {

@@ -66,7 +66,7 @@ fn sky_colors(t: &TimeOfDay) -> (Vec3, Vec3, Vec3) {
     let day_z = vec3(0.18, 0.38, 0.78);
     let day_h = vec3(0.62, 0.78, 0.92);
     let dusk_z = vec3(0.22, 0.24, 0.48);
-    let dusk_h = vec3(0.98, 0.56, 0.32);
+    let dusk_h = vec3(0.95, 0.64, 0.46);
     let night_z = vec3(0.01, 0.015, 0.05);
     let night_h = vec3(0.04, 0.06, 0.12);
     let day = smoothstep(0.0, 0.35, e);
@@ -233,7 +233,7 @@ pub fn update_sky(
         let day_secs = settings.day_length_minutes.max(1.0) * 60.0;
         tod.t = (tod.t + time.delta_secs() / day_secs).fract();
     } else if *app_state.get() == crate::AppState::MainMenu {
-        tod.t = 0.31;
+        tod.t = 0.37;
     }
     let sd = tod.sun_dir();
     let night = tod.night_factor();
@@ -254,8 +254,10 @@ pub fn update_sky(
             l.color = Color::srgb(1.0, 0.95 - warm * 0.35, 0.85 - warm * 0.55);
         }
     }
-    ambient.color = Color::srgb(hor.x * 0.6 + zen.x * 0.4, hor.y * 0.6 + zen.y * 0.4, hor.z * 0.6 + zen.z * 0.4);
-    ambient.brightness = 900.0 * (1.0 - night) + 260.0 * night;
+    // cool sky-fill in the shadows against the warm sun: the classic animated-film key/fill contrast
+    let fill = zen.lerp(hor, 0.35).lerp(vec3(0.55, 0.65, 0.85), 0.3);
+    ambient.color = Color::srgb(fill.x, fill.y, fill.z);
+    ambient.brightness = 1100.0 * (1.0 - night) + 300.0 * night;
     if let Ok(mut t) = dome.single_mut() {
         t.translation = cpos;
     }
@@ -317,12 +319,14 @@ pub fn update_sky(
         }
     }
     if let Some(mut fog) = fog {
-        let morning_mist = 1.0 - smoothstep(0.0, 0.06, (tod.t - 0.28).abs());
-        let vis = (750.0 * settings.view_mult()) * (1.0 - 0.55 * morning_mist) * (1.0 - 0.35 * night);
-        let fogc = hor.lerp(zen, 0.15);
+        // light valley mist just after sunrise, otherwise long sight lines
+        let morning_mist = 1.0 - smoothstep(0.0, 0.04, (tod.t - 0.27).abs());
+        let vis = (900.0 * settings.view_mult()) * (1.0 - 0.3 * morning_mist) * (1.0 - 0.3 * night);
+        let low_sun = (1.0 - smoothstep(0.05, 0.3, sd.y)) * (1.0 - night);
+        let fogc = hor.lerp(zen, 0.15 + 0.4 * low_sun);
         fog.color = Color::linear_rgba(fogc.x, fogc.y, fogc.z, 1.0);
-        fog.directional_light_color = Color::linear_rgba(glow.x, glow.y * 0.9, glow.z * 0.7, if moon { 0.1 } else { 0.5 });
-        fog.directional_light_exponent = 24.0;
+        fog.directional_light_color = Color::linear_rgba(glow.x, glow.y * 0.9, glow.z * 0.75, if moon { 0.05 } else { 0.22 });
+        fog.directional_light_exponent = 32.0;
         fog.falloff = FogFalloff::from_visibility_colors(vis, Color::linear_rgb(fogc.x * 0.9, fogc.y * 0.95, fogc.z), Color::linear_rgb(fogc.x, fogc.y, fogc.z));
     }
 }

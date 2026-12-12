@@ -11,6 +11,10 @@ use bevy::prelude::*;
 #[derive(Component)]
 pub struct MainCamera;
 
+/// Tree canopies / bamboo leaves that hide themselves when they would block the view of the hero.
+#[derive(Component)]
+pub struct Foliage;
+
 #[derive(Resource)]
 pub struct CameraRig {
     pub yaw: f32,
@@ -155,4 +159,41 @@ pub fn update_camera(
         p.fov += (base_fov - p.fov) * (1.0 - (-6.0 * dt).exp());
     }
     rig.focus_dist = eye.distance(rig.pivot);
+}
+
+/// Hide foliage the camera is inside of, or that sits between the camera and the hero, so combat never
+/// happens behind a wall of leaves. Pure distance tests over the canopy bounding spheres (cheap: a few
+/// thousand sphere checks per frame, only visibility flips are written).
+#[allow(clippy::type_complexity)]
+pub fn foliage_occlusion(
+    cam: Query<&GlobalTransform, With<MainCamera>>,
+    player: Query<&Transform, With<Player>>,
+    mut leaves: Query<(&GlobalTransform, &bevy::render::primitives::Aabb, &mut Visibility), With<Foliage>>,
+) {
+    let Ok(c) = cam.single() else { return };
+    let c = c.translation();
+    let target = player.single().map(|t| t.translation + Vec3::Y * 1.1).ok();
+    for (gt, aabb, mut vis) in leaves.iter_mut() {
+        let center = gt.transform_point(Vec3::from(aabb.center));
+        let scale = gt.compute_transform().scale.max_element();
+        let r = Vec3::from(aabb.half_extents).length() * scale * 0.8;
+        let d_cam = center.distance(c);
+        if d_cam > r + 14.0 {
+            if *vis == Visibility::Hidden {
+                *vis = Visibility::Inherited;
+            }
+            continue;
+        }
+        let mut hide = d_cam < r;
+        if let (false, Some(tg)) = (hide, target) {
+            let ab = tg - c;
+            let t = ((center - c).dot(ab) / ab.length_squared().max(1e-4)).clamp(0.0, 1.0);
+            let closest = c + ab * t;
+            hide = t > 0.05 && t < 0.92 && closest.distance(center) < r * 0.75;
+        }
+        let want = if hide { Visibility::Hidden } else { Visibility::Inherited };
+        if *vis != want {
+            *vis = want;
+        }
+    }
 }
