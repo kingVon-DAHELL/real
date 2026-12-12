@@ -86,6 +86,10 @@ pub struct Dummy {
 #[derive(Component)]
 pub struct StoryProp(pub &'static str);
 
+/// Inserted once the static world exists (gates world-dependent systems).
+#[derive(Resource)]
+pub struct WorldReady;
+
 #[derive(Resource, Default)]
 pub struct LightSpots(pub Vec<Vec3>);
 
@@ -120,12 +124,12 @@ pub fn place(
     let mut out = vec![];
     for p in parts {
         let range = if p.lod1 {
-            VisibilityRange { start_margin: r0..r0 + 8.0, end_margin: r1..r1 + 10.0, use_aabb: false }
+            VisibilityRange { start_margin: r0..r0, end_margin: r1..r1, use_aabb: false }
         } else if has_lod {
-            VisibilityRange { start_margin: 0.0..0.0, end_margin: r0..r0 + 8.0, use_aabb: false }
+            VisibilityRange { start_margin: 0.0..0.0, end_margin: r0..r0, use_aabb: false }
         } else {
             let end = if cat == Cat::Prop || cat == Cat::Grass { r0 } else { r1 };
-            VisibilityRange { start_margin: 0.0..0.0, end_margin: end..end + 10.0, use_aabb: false }
+            VisibilityRange { start_margin: 0.0..0.0, end_margin: end..end, use_aabb: false }
         };
         let mut ec = commands.spawn((Mesh3d(p.mesh.clone()), MeshMaterial3d(p.material.clone()), tf, range, WorldProp));
         if p.lod1 || cat == Cat::Grass || p.kind == PartKind::Glow {
@@ -416,15 +420,7 @@ pub fn build_world(
         placed += 1;
     }
 
-    // ------------------------------------------------------------------ collectibles
-    for (i, p) in LOTUSES.iter().enumerate() {
-        if quest.lotuses.contains(&(i as u32)) {
-            continue;
-        }
-        let y = terrain.height(p.x, p.y).max(WATER_Y) + 0.9;
-        spawn_pickup(commands, libs, "collectible", vec3(p.x, y, p.y), PickupKind::Lotus, i as u32);
-    }
-
+    let _ = quest;
     // ------------------------------------------------------------------ training posts
     let dummy_mat = materials.add(StandardMaterial { base_color: Color::srgb(0.55, 0.38, 0.2), perceptual_roughness: 0.8, ..default() });
     let _ = dummy_mat;
@@ -472,6 +468,17 @@ fn palisade_ring(
     }
 }
 
+/// Collectibles are per play session (scoped to InGame): spawned on entering the game, minus those already taken.
+pub fn spawn_collectibles(commands: &mut Commands, libs: &Libraries, terrain: &Terrain, quest: &Quest) {
+    for (i, p) in LOTUSES.iter().enumerate() {
+        if quest.lotuses.contains(&(i as u32)) {
+            continue;
+        }
+        let y = terrain.height(p.x, p.y).max(WATER_Y) + 0.9;
+        spawn_pickup(commands, libs, "collectible", vec3(p.x, y, p.y), PickupKind::Lotus, i as u32);
+    }
+}
+
 pub fn spawn_pickup(commands: &mut Commands, libs: &Libraries, key: &str, pos: Vec3, kind: PickupKind, id: u32) -> Entity {
     let root = commands
         .spawn((Name::new(format!("{kind:?} {id}")), Transform::from_translation(pos), Visibility::default(), Pickup { kind, id }, StateScoped(crate::AppState::InGame)))
@@ -482,7 +489,7 @@ pub fn spawn_pickup(commands: &mut Commands, libs: &Libraries, key: &str, pos: V
                 Mesh3d(p.mesh.clone()),
                 MeshMaterial3d(p.material.clone()),
                 Transform::default(),
-                VisibilityRange { start_margin: 0.0..0.0, end_margin: 120.0..130.0, use_aabb: false },
+                VisibilityRange { start_margin: 0.0..0.0, end_margin: 125.0..125.0, use_aabb: false },
                 NotShadowCaster,
                 ChildOf(root),
             ));
@@ -835,7 +842,7 @@ pub fn stream_grass(
                                 MeshMaterial3d(part.material.clone()),
                                 tf,
                                 NotShadowCaster,
-                                VisibilityRange { start_margin: 0.0..0.0, end_margin: radius - 6.0..radius, use_aabb: false },
+                                VisibilityRange { start_margin: 0.0..0.0, end_margin: radius..radius, use_aabb: false },
                                 GrassCell(k),
                             ))
                             .id(),

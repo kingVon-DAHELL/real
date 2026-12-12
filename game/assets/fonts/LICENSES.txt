@@ -1,0 +1,8 @@
+Fonts bundled with Bamboo Fist (both under the SIL Open Font License 1.1, see the OFL_*.txt files)
+
+title.ttf  = Kaushan Script Regular, by Pablo Impallari and Igino Marini (Google Fonts, unmodified; file renamed only)
+             Source: https://fonts.google.com/specimen/Kaushan+Script
+             sha256 423a2aa7c70d3e00312dfe35d3f6ba44ab6bf062ad4480437fc65dcc5d596c6e
+body.ttf   = Alegreya Sans Medium (500), by Juan Pablo del Peral / Huerta Tipografica (Google Fonts, unmodified; file renamed only)
+             Source: https://fonts.google.com/specimen/Alegreya+Sans
+             sha256 9062eb42daabd93e6071ba60f76162b9c52402cef71b305e352956241ade1dd9

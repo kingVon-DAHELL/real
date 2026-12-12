@@ -1,0 +1,6 @@
+[
+ {"name":"dbg_village_low", "eye":[20,6,110], "look":[20,1,80], "tod":0.45},
+ {"name":"dbg_village_high", "eye":[60,80,160], "look":[20,0,60], "tod":0.45},
+ {"name":"dbg_monastery", "eye":[30,12,-290], "look":[30,4,-340], "tod":0.45},
+ {"name":"dbg_overview", "eye":[0,500,520], "look":[0,0,0], "tod":0.45, "relative": false}
+]

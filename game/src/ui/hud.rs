@@ -239,15 +239,12 @@ pub fn spawn_hud(mut commands: Commands, assets: Res<GameAssets>) {
 
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn update_hud(
-    real: Res<Time<Real>>,
-    keys: Res<ButtonInput<KeyCode>>,
+    (real, keys): (Res<Time<Real>>, Res<ButtonInput<KeyCode>>),
     mut hud: ResMut<HudState>,
     stats: Res<PlayerStats>,
     quest: Res<Quest>,
     prompt: Res<InteractPrompt>,
-    boss: Res<BossBar>,
-    tod: Res<crate::sky::TimeOfDay>,
-    diag: Res<DiagnosticsStore>,
+    (boss, tod, diag): (Res<BossBar>, Res<crate::sky::TimeOfDay>, Res<DiagnosticsStore>),
     play: Res<State<PlayState>>,
     player: Query<(&Transform, &Health, &PlayerCtl), With<Player>>,
     mut texts: ParamSet<(

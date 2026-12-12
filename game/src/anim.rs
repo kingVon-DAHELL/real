@@ -144,9 +144,9 @@ fn on_model_ready(
             bones.insert(s.to_string(), e);
             // LOD: body LOD1 swaps in at a distance
             if s.ends_with("_LOD1") {
-                commands.entity(e).insert(VisibilityRange { start_margin: 22.0..26.0, end_margin: 140.0..150.0, use_aabb: false });
+                commands.entity(e).insert(VisibilityRange { start_margin: 24.0..24.0, end_margin: 150.0..150.0, use_aabb: false });
             } else if s.ends_with("_Body") {
-                commands.entity(e).insert(VisibilityRange { start_margin: 0.0..0.0, end_margin: 22.0..26.0, use_aabb: false });
+                commands.entity(e).insert(VisibilityRange { start_margin: 0.0..0.0, end_margin: 24.0..24.0, use_aabb: false });
             }
         }
         if let Ok(ch) = children.get(e) {
@@ -156,9 +156,9 @@ fn on_model_ready(
     // mesh primitives are children of named mesh nodes: propagate the LOD range to them
     for (name, &e) in bones.clone().iter() {
         let range = if name.ends_with("_LOD1") {
-            Some(VisibilityRange { start_margin: 22.0..26.0, end_margin: 140.0..150.0, use_aabb: false })
+            Some(VisibilityRange { start_margin: 24.0..24.0, end_margin: 150.0..150.0, use_aabb: false })
         } else if name.ends_with("_Body") {
-            Some(VisibilityRange { start_margin: 0.0..0.0, end_margin: 22.0..26.0, use_aabb: false })
+            Some(VisibilityRange { start_margin: 0.0..0.0, end_margin: 24.0..24.0, use_aabb: false })
         } else if !name.contains("_Rig") && !name.contains('.') && meshes.get(e).is_err() {
             // other mesh nodes (eyes, props) hide beyond 150 m
             None
@@ -439,10 +439,11 @@ fn two_bone_ik(
 pub struct AnimPlugin;
 impl Plugin for AnimPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Update, drive_animators.in_set(crate::GameSet::Animate)).add_systems(
+        app.add_systems(Update, drive_animators.in_set(crate::GameSet::Animate).run_if(resource_exists::<Libraries>)).add_systems(
             PostUpdate,
             procedural_layer
-                .after(bevy::animation::Animation)
+                .run_if(resource_exists::<Libraries>)
+                .after(bevy::app::Animation)
                 .before(bevy::transform::TransformSystem::TransformPropagate),
         );
     }

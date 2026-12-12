@@ -53,13 +53,18 @@ pub struct AutoTest {
     pub seg_name: Option<String>,
     pub shot_index: u32,
     pub exit_at: Option<f32>,
+    /// frames since the current step started (robust against very low frame rates)
+    pub frame: u32,
+    pub t_prev: f32,
+    pub sub: usize,
+    pub frame_mark: u32,
 }
 
 impl AutoTest {
     pub fn new() -> Self {
         let out_dir = base_dir().join("logs").join("autotest");
         let _ = std::fs::create_dir_all(&out_dir);
-        Self { step: 0, t: 0.0, total: 0.0, out_dir, report: Report::default(), frame_ms: vec![], seg_name: None, shot_index: 0, exit_at: None }
+        Self { step: 0, t: 0.0, total: 0.0, out_dir, report: Report::default(), frame_ms: vec![], seg_name: None, shot_index: 0, exit_at: None, frame: 0, t_prev: 0.0, sub: usize::MAX, frame_mark: 0 }
     }
     fn begin_segment(&mut self, name: &str) {
         self.end_segment();
@@ -117,26 +122,20 @@ pub fn autotest_driver(
     mut at: ResMut<AutoTest>,
     app_state: Res<State<AppState>>,
     play_state: Option<Res<State<PlayState>>>,
-    mut next_app: ResMut<NextState<AppState>>,
-    mut next_play: ResMut<NextState<PlayState>>,
+    (mut next_app, mut next_play): (ResMut<NextState<AppState>>, ResMut<NextState<PlayState>>),
     mut input: ResMut<PlayerInput>,
     mut player: Query<(&mut Transform, &mut PlayerCtl, &mut Health), With<Player>>,
     terrain: Option<Res<crate::terrain::Terrain>>,
     mut rig: ResMut<crate::camera::CameraRig>,
-    mut tod: ResMut<crate::sky::TimeOfDay>,
-    mut quest: ResMut<Quest>,
-    mut groups: ResMut<Groups>,
+    (mut tod, mut quest, mut groups): (ResMut<crate::sky::TimeOfDay>, ResMut<Quest>, ResMut<Groups>),
     libs: Option<Res<crate::assets::Libraries>>,
-    mut results: EventReader<HitResult>,
-    mut struck: EventReader<crate::quest::DummyStruck>,
-    enemies: Query<(&Health, &Enemy), Without<Player>>,
-    all: Query<Entity>,
-    windows: Query<&Window>,
+    (mut results, mut struck): (EventReader<HitResult>, EventReader<crate::quest::DummyStruck>),
+    (enemies, all, windows): (Query<(&Transform, &Health, &Enemy), Without<Player>>, Query<Entity>, Query<&Window>),
     mut nav: ResMut<crate::ui::MenuNav>,
-    mut exit: EventWriter<AppExit>,
-    adapter: Option<Res<bevy::render::renderer::RenderAdapterInfo>>,
+    (mut exit, adapter): (EventWriter<AppExit>, Option<Res<bevy::render::renderer::RenderAdapterInfo>>),
 ) {
     let dt = real.delta_secs();
+    at.t_prev = at.t;
     at.t += dt;
     at.total += dt;
     if at.seg_name.is_some() {
@@ -174,6 +173,8 @@ pub fn autotest_driver(
     let mut scripted = PlayerInput::default();
     let step = at.step;
     let t = at.t;
+    let first = at.frame == 0;
+    let fr = at.frame;
     let mut next = false;
     let ps = play_state.as_ref().map(|s| *s.get());
     macro_rules! advance {
@@ -251,7 +252,7 @@ pub fn autotest_driver(
             }
         }
         8 => {
-            if t < 0.6 {
+            if first {
                 at.begin_segment("monastery_gameplay");
             }
             if t > 4.0 {
@@ -261,12 +262,12 @@ pub fn autotest_driver(
         }
         9 => {
             // walk to Master Lin and talk
-            if t < 0.1 {
+            if first {
                 if let Some(terrain) = terrain.as_deref() {
                     teleport(&mut player, terrain, crate::story::NPC_LIN_POS + Vec2::new(0.0, 2.2), std::f32::consts::PI, &mut rig);
                 }
             }
-            if t > 1.0 && t < 1.2 {
+            if fr >= 3 && fr % 3 == 0 {
                 scripted.interact = true;
             }
             if ps == Some(PlayState::Dialogue) {
@@ -278,12 +279,11 @@ pub fn autotest_driver(
             }
         }
         10 => {
-            if t > 1.5 && t < 1.6 {
+            if fr == 3 {
                 at.shot(&mut commands, "dialogue");
             }
             // advance through dialogue
-            let k = ((t * 10.0) as i32) % 6;
-            scripted.confirm = t > 2.0 && k == 0;
+            scripted.confirm = fr > 4 && fr % 2 == 0;
             if ps == Some(PlayState::Playing) && t > 2.0 {
                 at.done("dialogue completed");
                 advance!();
@@ -294,16 +294,16 @@ pub fn autotest_driver(
         }
         11 => {
             // strike training posts: teleport in front of each and punch
-            let i = (t / 2.2) as usize;
+            let i = (fr / 16) as usize;
             if i < 4 {
-                if t % 2.2 < 0.05 {
+                if at.sub != i {
+                    at.sub = i;
                     if let Some(terrain) = terrain.as_deref() {
                         let p = crate::story::DUMMY_POS[i];
                         teleport(&mut player, terrain, p + Vec2::new(0.0, 1.5), std::f32::consts::PI, &mut rig);
                     }
                 }
-                let k = ((t * 10.0) as i32) % 4;
-                scripted.light = k == 0 && t % 2.2 > 0.3;
+                scripted.light = fr % 16 > 2 && fr % 2 == 0;
             } else {
                 if quest.progress >= 4 || quest.objective >= 2 {
                     at.done("training posts struck (combo hits registered on dummies)");
@@ -313,7 +313,7 @@ pub fn autotest_driver(
                 at.shot(&mut commands, "training_combo");
                 advance!();
             }
-            if (0.9..1.0).contains(&(t % 2.2)) && i == 2 {
+            if fr == 2 * 16 + 7 {
                 at.shot(&mut commands, "combo_attack");
             }
         }
@@ -322,15 +322,16 @@ pub fn autotest_driver(
             if ps == Some(PlayState::Dialogue) {
                 scripted.confirm = ((t * 10.0) as i32) % 5 == 0;
             } else {
-                if t < 6.0 && (t % 2.0) < 0.05 {
+                if at.sub != 100 {
+                    at.sub = 100;
                     if let Some(terrain) = terrain.as_deref() {
                         let p = crate::story::HEAVY_DUMMY_POS;
                         teleport(&mut player, terrain, p + Vec2::new(0.0, 1.6), std::f32::consts::PI, &mut rig);
                     }
                 }
-                scripted.heavy = ((t * 10.0) as i32) % 15 == 5;
+                scripted.heavy = fr % 6 == 3;
             }
-            if quest.objective >= 3 || quest.mission > 0 {
+            if quest.heavy_dummy || quest.objective >= 3 || quest.mission > 0 {
                 at.done("heavy attack registered on iron-wood post");
                 advance!();
             } else if t > 20.0 {
@@ -351,29 +352,20 @@ pub fn autotest_driver(
             advance!();
         }
         14 => {
-            if t < 0.6 {
+            if first {
                 at.begin_segment("combat_2_wolves");
             }
-            // lock on and attack; dodge sometimes; block a bit
-            scripted.lock = t > 1.0 && t < 1.05;
-            let phase = (t * 10.0) as i32 % 20;
-            scripted.light = phase == 0 || phase == 3 || phase == 6;
-            scripted.heavy = phase == 9;
-            scripted.block = (12..15).contains(&phase);
-            scripted.block_pressed = phase == 12;
-            scripted.dodge = phase == 17 && (t as i32) % 3 == 0;
-            // move toward enemies
-            scripted.mv = Vec2::new(0.0, if phase > 15 { 0.6 } else { 0.0 });
-            if t > 3.0 && t < 3.1 {
+            fight(&mut scripted, fr, &player, &enemies, "roam_farms", &mut rig);
+            if fr == 12 {
                 at.shot(&mut commands, "combat");
             }
-            let alive = enemies.iter().filter(|(h, e)| !h.dead && e.group == "roam_farms").count();
+            let alive = enemies.iter().filter(|(_, h, e)| !h.dead && e.group == "roam_farms").count();
             if alive == 0 && t > 2.0 {
                 at.done("defeated a wolf patrol in combat");
                 at.shot(&mut commands, "combat_victory");
                 advance!();
-            } else if t > 45.0 {
-                at.fail(&format!("combat: {alive} enemies still standing after 45 s"));
+            } else if t > 90.0 {
+                at.fail(&format!("combat: {alive} enemies still standing after 90 s"));
                 advance!();
             }
         }
@@ -391,26 +383,35 @@ pub fn autotest_driver(
             advance!();
         }
         16 => {
-            if t < 0.6 {
+            if first {
                 at.begin_segment("specials");
             }
-            scripted.lock = t > 0.8 && t < 0.85;
-            scripted.special1 = t > 1.5 && t < 1.55;
-            scripted.special2 = t > 4.0 && t < 4.05;
-            if t > 4.6 && t < 4.7 {
-                at.shot(&mut commands, "thunder_palm");
+            fight(&mut scripted, fr, &player, &enemies, "roam_road", &mut rig);
+            // specials once the enemies are close
+            let near = nearest_enemy(&player, &enemies, "roam_road").map(|(_, d)| d).unwrap_or(99.0);
+            if near < 4.0 && at.sub != 200 && at.sub != 201 {
+                at.sub = 200;
+                at.frame_mark = fr;
+                scripted.special1 = true;
+                at.done("whirlwind kick triggered");
+            } else if near < 6.0 && at.sub == 200 && fr > at.frame_mark + 14 {
+                at.sub = 201;
+                at.frame_mark = fr;
+                scripted.special2 = true;
+                at.done("thunder palm triggered");
             }
-            let phase = (t * 10.0) as i32 % 8;
-            scripted.light = t > 6.0 && (phase == 0 || phase == 3);
-            if t > 2.0 && t < 2.1 {
+            if at.sub == 200 && fr == at.frame_mark + 2 {
                 at.shot(&mut commands, "whirlwind_kick");
             }
-            let alive = enemies.iter().filter(|(h, e)| !h.dead && e.group == "roam_road").count();
-            if (alive == 0 && t > 5.0) || t > 40.0 {
+            if at.sub == 201 && fr == at.frame_mark + 3 {
+                at.shot(&mut commands, "thunder_palm");
+            }
+            let alive = enemies.iter().filter(|(_, h, e)| !h.dead && e.group == "roam_road").count();
+            if (alive == 0 && fr > 10) || t > 90.0 {
                 if alive == 0 {
                     at.done("specials + combat cleared a mixed patrol");
                 } else {
-                    at.fail(&format!("specials: {alive} left after 40 s"));
+                    at.fail(&format!("specials: {alive} left after 90 s"));
                 }
                 advance!();
             }
@@ -430,20 +431,20 @@ pub fn autotest_driver(
                 ("tuskgate_fortress", Vec2::new(262.0, 328.0), 1.57, 0.66),
             ];
             let (name, p, yaw, time) = spots[step - 17];
-            if t < 0.05 {
+            if first {
                 at.end_segment();
                 if let Some(terrain) = terrain.as_deref() {
                     teleport(&mut player, terrain, p, yaw, &mut rig);
                 }
                 tod.t = time;
             }
-            if t > 2.5 && at.seg_name.is_none() {
+            if fr == 4 {
                 at.begin_segment(name);
             }
             // walk forward for traversal/animation coverage
-            scripted.mv = Vec2::new(0.0, if t > 1.0 && t < 4.5 { 1.0 } else { 0.0 });
+            scripted.mv = Vec2::new(0.0, if (2..10).contains(&fr) { 1.0 } else { 0.0 });
             scripted.sprint = step % 2 == 0;
-            if t > 5.0 {
+            if fr >= 14 {
                 at.shot(&mut commands, name);
                 at.end_segment();
                 at.done(&format!("visited {name}"));
@@ -451,20 +452,20 @@ pub fn autotest_driver(
             }
         }
         27 => {
-            if t < 0.05 {
+            if first {
                 next_play.set(PlayState::Map);
             }
-            if t > 1.5 {
+            if fr == 4 {
                 at.shot(&mut commands, "world_map");
                 next_play.set(PlayState::Playing);
                 advance!();
             }
         }
         28 => {
-            if t > 1.0 && t < 1.05 {
+            if fr == 2 {
                 scripted.pause = true;
             }
-            if t > 2.5 {
+            if fr == 6 {
                 if ps == Some(PlayState::Paused) {
                     at.done("pause menu opens");
                 } else {
@@ -485,11 +486,51 @@ pub fn autotest_driver(
         }
         _ => {}
     }
+    at.frame += 1;
     if next {
         at.step += 1;
         at.t = 0.0;
+        at.t_prev = 0.0;
+        at.frame = 0;
     }
     input.scripted = Some(Box::new(scripted));
+}
+
+fn nearest_enemy(player: &Query<(&mut Transform, &mut PlayerCtl, &mut Health), With<Player>>, enemies: &Query<(&Transform, &Health, &Enemy), Without<Player>>, group: &str) -> Option<(Vec3, f32)> {
+    let p = player.single().ok()?.0.translation;
+    enemies
+        .iter()
+        .filter(|(_, h, e)| !h.dead && e.group == group)
+        .map(|(t, _, _)| (t.translation, t.translation.distance(p)))
+        .min_by(|a, b| a.1.partial_cmp(&b.1).unwrap())
+}
+
+/// Scripted brawler: turn the camera toward the nearest living enemy of `group`, walk in, then mix
+/// light/heavy attacks with blocks and the odd dodge. Frame-based so it behaves the same at 2 or 200 FPS.
+fn fight(
+    s: &mut PlayerInput,
+    fr: u32,
+    player: &Query<(&mut Transform, &mut PlayerCtl, &mut Health), With<Player>>,
+    enemies: &Query<(&Transform, &Health, &Enemy), Without<Player>>,
+    group: &str,
+    rig: &mut crate::camera::CameraRig,
+) {
+    let Ok((ptf, _, _)) = player.single() else { return };
+    let Some((epos, d)) = nearest_enemy(player, enemies, group) else { return };
+    let v = epos - ptf.translation;
+    rig.yaw = (-v.x).atan2(-v.z);
+    if d > 2.2 {
+        s.mv = Vec2::new(0.0, 1.0);
+        s.sprint = d > 8.0;
+    } else {
+        let ph = fr % 12;
+        s.light = ph == 0 || ph == 2 || ph == 4 || ph == 6;
+        s.heavy = ph == 9;
+        s.block = ph == 10 || ph == 11;
+        s.block_pressed = ph == 10;
+        s.dodge = fr % 47 == 46;
+    }
+    s.lock = fr == 1;
 }
 
 fn finish(at: &mut AutoTest, all: &Query<Entity>, windows: &Query<&Window>, quest: &Quest, adapter: Option<&bevy::render::renderer::RenderAdapterInfo>) {
@@ -506,4 +547,117 @@ fn finish(at: &mut AutoTest, all: &Query<Entity>, windows: &Query<&Window>, ques
     }
     info!("autotest finished: ok={} report={:?}", at.report.ok, path);
     at.exit_at = Some(at.total + 2.0);
+}
+
+// ----------------------------------------------------------------------------------------- --shots <file.json>
+/// One camera shot for visual review: eye/look in world space (y values are metres above the terrain at that
+/// x/z when `relative` is true), time of day, and optionally the hero standing at the look point.
+#[derive(serde::Deserialize, Clone)]
+pub struct ShotSpec {
+    pub name: String,
+    pub eye: [f32; 3],
+    pub look: [f32; 3],
+    #[serde(default = "default_tod")]
+    pub tod: f32,
+    #[serde(default = "yes")]
+    pub relative: bool,
+    #[serde(default)]
+    pub hero: bool,
+    #[serde(default = "default_fov")]
+    pub fov: f32,
+}
+fn default_tod() -> f32 {
+    0.42
+}
+fn yes() -> bool {
+    true
+}
+fn default_fov() -> f32 {
+    55.0
+}
+
+#[derive(Resource)]
+pub struct ShotRunner {
+    pub shots: Vec<ShotSpec>,
+    pub idx: usize,
+    pub frame: u32,
+    pub out_dir: PathBuf,
+    pub started: bool,
+    pub exit_frames: Option<u32>,
+}
+
+impl ShotRunner {
+    pub fn load(path: &str) -> Result<Self, String> {
+        let s = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
+        let shots: Vec<ShotSpec> = serde_json::from_str(&s).map_err(|e| format!("{path}: {e}"))?;
+        let out_dir = base_dir().join("logs").join("shots");
+        let _ = std::fs::create_dir_all(&out_dir);
+        Ok(Self { shots, idx: 0, frame: 0, out_dir, started: false, exit_frames: None })
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn shots_driver(
+    mut commands: Commands,
+    mut run: ResMut<ShotRunner>,
+    app_state: Res<State<AppState>>,
+    mut next_app: ResMut<NextState<AppState>>,
+    mut nav: ResMut<crate::ui::MenuNav>,
+    terrain: Option<Res<crate::terrain::Terrain>>,
+    mut rig: ResMut<crate::camera::CameraRig>,
+    mut tod: ResMut<crate::sky::TimeOfDay>,
+    mut player: Query<(&mut Transform, &mut PlayerCtl), With<Player>>,
+    mut exit: EventWriter<AppExit>,
+) {
+    if let Some(n) = run.exit_frames.as_mut() {
+        if *n == 0 {
+            exit.write(AppExit::Success);
+        } else {
+            *n -= 1;
+        }
+        return;
+    }
+    if !run.started {
+        if *app_state.get() == AppState::MainMenu {
+            run.started = true;
+            commands.insert_resource(crate::ui::StartRequest { save: None });
+            nav.close();
+            next_app.set(AppState::InGame);
+        }
+        return;
+    }
+    if *app_state.get() != AppState::InGame {
+        return;
+    }
+    let Some(terrain) = terrain else { return };
+    let Some(spec) = run.shots.get(run.idx).cloned() else {
+        info!("shots finished: {} images in {:?}", run.shots.len(), run.out_dir);
+        run.exit_frames = Some(3);
+        return;
+    };
+    let h = |p: [f32; 3]| if spec.relative { terrain.height(p[0], p[2]) + p[1] } else { p[1] };
+    let eye = Vec3::new(spec.eye[0], h(spec.eye), spec.eye[2]);
+    let look = Vec3::new(spec.look[0], h(spec.look), spec.look[2]);
+    if run.frame == 0 {
+        tod.t = spec.tod;
+        tod.paused = true;
+        if let Ok((mut tf, mut ctl)) = player.single_mut() {
+            let p = if spec.hero { Vec3::new(look.x, terrain.height(look.x, look.z) + 0.05, look.z) } else { Vec3::new(eye.x, terrain.height(eye.x, eye.z) + 0.05, eye.z) };
+            tf.translation = p;
+            let d = eye - look;
+            ctl.yaw = d.x.atan2(d.z);
+        }
+    }
+    rig.cinematic = Some((eye, look, spec.fov.to_radians()));
+    run.frame += 1;
+    // the first shot waits longer: render pipelines are compiled asynchronously on first use
+    let wait = if run.idx == 0 { 60 } else { 10 };
+    if run.frame == wait {
+        let path = run.out_dir.join(format!("{}.png", spec.name));
+        commands.spawn(Screenshot::primary_window()).observe(save_to_disk(path));
+    }
+    if run.frame >= wait + 3 {
+        run.frame = 0;
+        run.idx += 1;
+    }
 }

@@ -211,9 +211,7 @@ pub fn setup_sky(mut commands: Commands, mut meshes: ResMut<Assets<Mesh>>, mut m
 
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn update_sky(
-    time: Res<Time>,
-    real: Res<Time<Real>>,
-    settings: Res<Settings>,
+    (time, real, settings): (Res<Time>, Res<Time<Real>>, Res<Settings>),
     mut tod: ResMut<TimeOfDay>,
     app_state: Res<State<crate::AppState>>,
     play_state: Option<Res<State<crate::PlayState>>>,

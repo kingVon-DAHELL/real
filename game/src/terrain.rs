@@ -333,6 +333,7 @@ impl Terrain {
         let mut nor = Vec::with_capacity((m + 1) * (m + 1));
         let mut col = Vec::with_capacity((m + 1) * (m + 1));
         let mut uv = Vec::with_capacity((m + 1) * (m + 1));
+        let mut tan: Vec<[f32; 4]> = Vec::with_capacity((m + 1) * (m + 1));
         for b in 0..=m {
             for a in 0..=m {
                 let i = i0 + a * stride;
@@ -347,6 +348,10 @@ impl Terrain {
                 nor.push([n.x, n.y, n.z]);
                 col.push([c[0], c[1], c[2], 1.0]);
                 uv.push([x / 6.0, z / 6.0]);
+                // analytic tangent along +u (= +x): (1, dh/dx, 0); bitangent sign -1 => B = -cross(N, T) = +z = +v
+                let dhdx = (self.at(i + 1, j) - self.at(i.saturating_sub(1), j)) / (2.0 * STEP);
+                let t = vec3(1.0, dhdx, 0.0).normalize();
+                tan.push([t.x, t.y, t.z, -1.0]);
             }
         }
         let mut idx: Vec<u32> = Vec::with_capacity(m * m * 6);
@@ -376,6 +381,7 @@ impl Terrain {
                 nor.push(nor[bi as usize]);
                 col.push(col[bi as usize]);
                 uv.push(uv[bi as usize]);
+                tan.push(tan[bi as usize]);
             }
             let k = border.len() as u32;
             for e in 0..k {
@@ -392,8 +398,8 @@ impl Terrain {
         mesh.insert_attribute(Mesh::ATTRIBUTE_NORMAL, nor);
         mesh.insert_attribute(Mesh::ATTRIBUTE_COLOR, col);
         mesh.insert_attribute(Mesh::ATTRIBUTE_UV_0, uv);
+        mesh.insert_attribute(Mesh::ATTRIBUTE_TANGENT, tan);
         mesh.insert_indices(Indices::U32(idx));
-        let _ = mesh.generate_tangents();
         mesh
     }
 
@@ -566,14 +572,17 @@ pub fn spawn_terrain(
     images: &mut Assets<Image>,
     view_mult: f32,
 ) -> TerrainMaterials {
-    let detail = images.add(normal_map_image(256, 3.0, 2.2, 5));
+    let dbg = std::env::var("BF_DEBUG").unwrap_or_default();
+    let detail = images.add(normal_map_image(256, 3.0, 1.1, 5));
     let ground = materials.add(StandardMaterial {
         base_color: Color::WHITE,
         perceptual_roughness: 0.93,
         reflectance: 0.2,
-        normal_map_texture: Some(detail),
+        normal_map_texture: if dbg.contains("terrain_nonormal") { None } else { Some(detail) },
+        unlit: dbg.contains("terrain_unlit"),
         ..default()
     });
+    let lod0_only = dbg.contains("terrain_lod0only");
     let ripples = images.add(normal_map_image(256, 2.0, 3.0, 9));
     let water = materials.add(StandardMaterial {
         base_color: Color::srgba(1.0, 1.0, 1.0, 1.0),
@@ -586,7 +595,7 @@ pub fn spawn_terrain(
     });
 
     let chunks = (WORLD_HALF * 2.0 / CHUNK) as usize;
-    let lod0_end = 150.0 * view_mult;
+    let lod0_end = if lod0_only { 100000.0 } else { 150.0 * view_mult };
     for cj in 0..chunks {
         for ci in 0..chunks {
             let m0 = meshes.add(terrain.chunk_mesh(ci, cj, 1, false));
@@ -598,14 +607,16 @@ pub fn spawn_terrain(
                 Mesh3d(m0),
                 MeshMaterial3d(ground.clone()),
                 Transform::default(),
-                VisibilityRange { start_margin: 0.0..0.0, end_margin: lod0_end..lod0_end + 20.0, use_aabb: true },
+                // Abrupt (non-dithered) switch, decided per chunk on the CPU: dithered cross-fades are evaluated
+                // per pixel and leave holes on 64 m chunks whose centre and far edge fall on different sides.
+                VisibilityRange { start_margin: 0.0..0.0, end_margin: lod0_end..lod0_end, use_aabb: true },
                 ChildOf(parent),
             ));
             commands.spawn((
                 Mesh3d(m1),
                 MeshMaterial3d(ground.clone()),
                 Transform::default(),
-                VisibilityRange { start_margin: lod0_end..lod0_end + 20.0, end_margin: 100000.0..100001.0, use_aabb: true },
+                VisibilityRange { start_margin: lod0_end..lod0_end, end_margin: 100000.0..100000.0, use_aabb: true },
                 ChildOf(parent),
             ));
         }
