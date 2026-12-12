@@ -19,8 +19,8 @@ skills were consulted and where they were applied in the code and assets.
 |---|---|---|
 | game-plan | `game/src/story.rs`, `layout.rs` | player promise → core loop (explore, fight, grow) → 7-mission structure with dependency-ordered systems; open-world site layout and spawn groups planned as data |
 | game-implement | `game/src/*` | vertical slices with test seams: pure functions for damage rules (`combat::resolve_damage`), collision shapes (`physics`) and story-table integrity (`story::tests`) |
-| game-debug | terrain "pale ground" bug | reproduced with the `--shots` tool, bisected with `BF_DEBUG` toggles (shadows → SSAO → unlit → LOD0-only) to the root cause: dithered LOD cross-fade on 64 m chunks. Smallest fix: abrupt per-chunk LOD. Also the autotest timing bug and a Vorbis-encoder segfault |
-| game-test | `game/src/autotest.rs`, `cargo test` | observed vs unverified results kept separate in `docs/TEST_REPORT.md`; frame-count-based scripted inputs so the test is valid at 2 FPS |
+| game-debug | terrain "pale ground" bug | reproduced with the `--shots` tool, bisected with `BF_DEBUG` toggles (shadows → SSAO → unlit → LOD0-only) to the root cause: dithered LOD cross-fade on 64 m chunks. Smallest fix: abrupt per-chunk LOD. Also the autotest timing bug, a Vorbis-encoder segfault, and two Windows-only failures found under Wine: a winit startup assertion on incomplete display modes, and a process left hanging after a panic |
+| game-test | `game/src/autotest.rs`, `cargo test`, Wine run of the exe | observed vs unverified results kept separate in `docs/TEST_REPORT.md`; frame-count-based scripted inputs so the test is valid at 2 FPS |
 | game-review | before each commit | ordering of system sets, state-scoped entity lifetimes (session vs static world) |
 | game-optimize | terrain/props/grass | measure first (per-segment frame times in the autotest report). LOD + culling per category, grass streaming, NotShadowCaster on LOD1/small parts, collision proxies |
 | blender-core | `blender/*.py` | headless `bpy` 5.3 as a Python module, context-free data API, version checks |
@@ -43,5 +43,5 @@ skills were consulted and where they were applied in the code and assets.
 |---|---|
 | `bamboo-fist-architecture` | How the Bevy game is wired: states, system-set order, conventions, how to add missions, enemies and settings, and how to verify |
 | `bamboo-fist-asset-pipeline` | The bpy character/environment pipeline: the contract between the GLB files and the game (node names, clips, events, colliders) and QA budgets |
-| `bamboo-fist-release` | Windows cross-compile, DLL dependency check, portable package layout, Play.bat rules, honest smoke tests |
+| `bamboo-fist-release` | Windows cross-compile, DLL dependency check, portable package layout, Play.bat rules, honest smoke tests. Updated with what running the exe under Wine taught: clean-env Wine start, Vulkan instead of DX12 under Wine, the vendored winit fix, `tools/package_release.py` |
 | `procedural-game-audio` | The numpy/scipy synthesis toolkit: instruments, seamless loops, levels, and how to add a sound end to end |

@@ -50,11 +50,19 @@ pub fn open_map(
                             TextColor(color),
                         ));
                     };
+                    // place site names without overlaps: push a label down until it clears the ones placed so far
+                    let mut placed: Vec<(f32, f32, f32)> = Vec::new(); // (centre x, top, half width) in px
                     for s in SITES.iter() {
                         if quest.discovered.contains(s.id) {
                             let uv = world_to_map(s.pos);
+                            let (cx, half) = (uv.x * size, s.name.len() as f32 * 3.4 + 4.0);
+                            let mut top = uv.y * size + 0.02 * size;
+                            while placed.iter().any(|&(x, t, h)| (cx - x).abs() < half + h && (top - t).abs() < 15.0) {
+                                top += 15.0;
+                            }
+                            placed.push((cx, top, half));
                             m.spawn((
-                                Node { position_type: PositionType::Absolute, left: Val::Percent(uv.x * 100.0), top: Val::Percent(uv.y * 100.0 + 2.0), margin: UiRect::left(Val::Px(-60.0)), width: Val::Px(120.0), justify_content: JustifyContent::Center, ..default() },
+                                Node { position_type: PositionType::Absolute, left: Val::Px(cx), top: Val::Px(top), margin: UiRect::left(Val::Px(-60.0)), width: Val::Px(120.0), justify_content: JustifyContent::Center, ..default() },
                                 Text::new(s.name),
                                 TextFont { font: a.font_body.clone(), font_size: 13.0, ..default() },
                                 TextColor(Color::srgb(0.2, 0.1, 0.04)),

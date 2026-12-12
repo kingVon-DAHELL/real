@@ -257,7 +257,7 @@ pub fn update_sky(
     // cool sky-fill in the shadows against the warm sun: the classic animated-film key/fill contrast
     let fill = zen.lerp(hor, 0.35).lerp(vec3(0.55, 0.65, 0.85), 0.3);
     ambient.color = Color::srgb(fill.x, fill.y, fill.z);
-    ambient.brightness = 1100.0 * (1.0 - night) + 300.0 * night;
+    ambient.brightness = 850.0 * (1.0 - night) + 300.0 * night;
     if let Ok(mut t) = dome.single_mut() {
         t.translation = cpos;
     }
@@ -321,7 +321,7 @@ pub fn update_sky(
     if let Some(mut fog) = fog {
         // light valley mist just after sunrise, otherwise long sight lines
         let morning_mist = 1.0 - smoothstep(0.0, 0.04, (tod.t - 0.27).abs());
-        let vis = (900.0 * settings.view_mult()) * (1.0 - 0.3 * morning_mist) * (1.0 - 0.3 * night);
+        let vis = (1300.0 * settings.view_mult()) * (1.0 - 0.35 * morning_mist) * (1.0 - 0.3 * night);
         let low_sun = (1.0 - smoothstep(0.05, 0.3, sd.y)) * (1.0 - night);
         let fogc = hor.lerp(zen, 0.15 + 0.4 * low_sun);
         fog.color = Color::linear_rgba(fogc.x, fogc.y, fogc.z, 1.0);

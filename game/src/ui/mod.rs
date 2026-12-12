@@ -303,7 +303,7 @@ pub fn rebuild_screen(mut commands: Commands, mut nav: ResMut<MenuNav>, assets: 
                 }
                 count = items.len();
                 p.spawn((
-                    body_text(a, "An original fan-made kung-fu adventure. Built with Bevy + Blender.  v1.0", 14.0, Color::srgba(0.96, 0.92, 0.82, 0.55)),
+                    body_text(a, "An original kung-fu adventure. Built with Bevy + Blender.  v1.0", 14.0, Color::srgba(0.96, 0.92, 0.82, 0.55)),
                     Node { position_type: PositionType::Absolute, bottom: Val::Px(16.0), left: Val::Px(20.0), ..default() },
                 ));
             });

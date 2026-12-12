@@ -99,7 +99,7 @@ save/continue slot. Free roam continues after the ending.
 - the multi-phase Iron Tusk boss: summons reinforcements at 60% HP, enrages at 28%, and has charge, sweep and stomp attacks
 
 **Animation:**
-- 9 rigged characters with 29 clips each: locomotion, attacks, blocks, dodges, hit reactions, knockdowns, get-ups, deaths, talk and taunt
+- 9 rigged characters (29 clips for Bao, 20–23 for the others): locomotion, attacks, blocks, dodges, hit reactions, knockdowns, get-ups, deaths, talk and taunt
 - cross-fade blending, with locomotion playback speed matched to movement speed
 - procedural two-bone foot IK with pelvis adjustment on slopes and steps, and head/neck look-at toward targets and speakers
 - follow-through and overlap keyed into the clips, and gameplay events (hit windows, footsteps, VFX) authored in the clips
@@ -152,10 +152,13 @@ game/                    Bevy game (Rust)
   assets/                models (GLB), audio (OGG), fonts (OFL)
   dist_files/Play.bat    portable launcher
   tools/*.json           camera shot lists for the --shots review mode
+  vendor/winit/          winit 0.30.13 with one Windows fix (see its BAMBOO_FIST_PATCH.md)
 blender/                 bpy pipeline: SDF modelling, rigging, animation, environment kit, previews
   sources/               .blend source files for every character and prop
 tools/audio/gen_audio.py procedural music / SFX / ambience generator
 tools/make_manifest.py   licence manifest generator
+tools/package_release.py builds and verifies the portable Windows ZIP and the project ZIP
+release/                 the finished ZIPs (game for Windows, whole project)
 LICENSES/                asset manifest (every file, size, hash, origin, licence) + font licences
 docs/                    skills usage log, test report, screenshots
 .claude/skills/          project-local skills (third-party ones consulted + custom ones written for this project)
@@ -170,6 +173,7 @@ docs/                    skills usage log, test report, screenshots
 | Scripted play-through with screenshots and frame timing | `game/target/release/bamboo_fist --autotest` |
 | Camera shots for visual review | `game/target/release/bamboo_fist --shots game/tools/shots_tod.json` |
 | Windows exe from Linux | `cd game && cargo build --profile dist --target x86_64-pc-windows-gnu` |
+| Package + verify the release ZIPs | `python3 tools/make_manifest.py game/assets LICENSES && python3 tools/package_release.py` |
 | Regenerate a character | `python blender/build_character.py bao` (venv with `bpy==5.3.*`) |
 | Regenerate the environment kit | `python blender/env_kit.py` |
 | Regenerate audio | `python tools/audio/gen_audio.py game/assets/audio` |

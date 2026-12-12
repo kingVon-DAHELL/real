@@ -164,6 +164,9 @@ fn install_panic_hook() {
         );
         let _ = std::fs::write(dir.join("crash.log"), &msg);
         default_hook(info);
+        // A crash is fatal for the game. End the process here: unwinding can leave render/audio threads
+        // waiting forever (seen under Wine), which would keep Play.bat from showing the error.
+        std::process::exit(101);
     }));
 }
 
